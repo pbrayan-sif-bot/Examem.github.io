@@ -1,0 +1,134 @@
+/* Estilos Generales de la Página */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================================================
+   1. Estructura Base (Navbar con Flexbox)
+   ========================================================================== */
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Envía el logo a la izquierda y enlaces a la derecha */
+    align-items: center;            /* Centra verticalmente los elementos */
+    background-color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+}
+
+.logo h2 {
+    margin: 0;
+    color: #2c3e50;
+}
+
+.nav-menu {
+    display: flex;
+    gap: 20px; /* Separación ordenada entre los enlaces */
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #555;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: #3498db;
+}
+
+/* ==========================================================================
+   2. Cuadrícula de Contenidos (CSS Grid de 4 Columnas)
+   ========================================================================== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 columnas de igual tamaño en PC */
+    gap: 20px;                             /* Espacio entre tarjetas */
+}
+
+/* ==========================================================================
+   3. Interactividad Visual (Animaciones en Tarjetas)
+   ========================================================================== */
+.card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-top: 4px solid #3498db;
+    
+    /* Configuración obligatoria para animar la transición */
+    transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor (:hover) */
+.card:hover {
+    transform: translateY(-8px);               /* Eleva ligeramente la tarjeta */
+    background-color: #fcfdfe;                 /* Cambia suavemente el fondo */
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);  /* Intensifica la sombra para dar profundidad */
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #2c3e50;
+    font-size: 18px;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.card-footer {
+    margin-top: 15px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #27ae60;
+}
+
+/* ==========================================================================
+   4. Adaptabilidad Absoluta (Responsive Design)
+   ========================================================================== */
+
+/* A. En pantallas de Tablet (menor a 992px) */
+@media (max-width: 991px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); /* Cambia automáticamente a 2 columnas */
+    }
+}
+
+/* B. En pantallas de Celular (menor a 600px) */
+@media (max-width: 599px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* Cambia automáticamente a 1 sola columna */
+    }
+
+    /* Modificación del Menu Superior para Celulares */
+    .navbar {
+        flex-direction: column; /* Apila el logo y los enlaces de manera vertical */
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-menu {
+        flex-direction: column; /* Los enlaces del menú se apilan en forma vertical */
+        gap: 12px;
+        width: 100%;
+    }
+    
+    .nav-menu a {
+        display: block;
+        padding: 8px;
+        background-color: #f8f9fa;
+        border-radius: 4px;
+    }
+}
